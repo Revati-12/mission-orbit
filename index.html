@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Orbit | From Earth to Orbit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="stage" id="stage" data-phase="control">
+
+        <!-- Background -->
+        <div class="stars" id="stars"></div>
+        <div class="atmos"></div>
+
+        <!-- HUD: Scene 1 - Mission Control -->
+        <header class="hud">
+            <div>
+                <div class="mission-label">Mission</div>
+                <div class="mission-name">Communication Satellite Launch</div>
+            </div>
+            <ol class="steps" id="steps" aria-label="Mission scenes">
+                <li title="Mission Control"></li>
+                <li title="Launch"></li>
+                <li title="Stage Separation"></li>
+                <li title="Orbit"></li>
+                <li title="Satellite Deployment"></li>
+                <li title="Communication"></li>
+            </ol>
+            <div class="status" id="status">Status: Preparing</div>
+        </header>
+
+        <h1 class="banner" id="countdown">Ready for Launch</h1>
+        <p class="caption" id="caption">Mission Control: all systems are ready. Press the button to start the countdown.</p>
+
+        <!-- Earth + orbit (Scenes 3 to 6) -->
+        <div class="system">
+            <div class="ring"></div>
+            <div class="earth"><img src="assets/earth.png" alt="Earth"></div>
+
+            <div class="arm" id="arm">
+                <!-- Communication beams run from Earth to the satellite -->
+                <div class="beams">
+                    <span class="beam up"></span>
+                    <span class="beam down"></span>
+                </div>
+
+                <!-- Stage 2 rocket while orbiting -->
+                <div class="orbit-rocket">
+                    <div class="fairing l"></div>
+                    <div class="fairing r"></div>
+                    <img src="assets/rocket_top.png" alt="Rocket second stage">
+                    <div class="flame flame-orbit"></div>
+                </div>
+
+                <!-- Satellite -->
+                <div class="sat">
+                    <div class="pulse p1"></div>
+                    <div class="pulse p2"></div>
+                    <img src="assets/satellite.png" alt="Communication satellite">
+                    <span class="dish">📡</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rocket on the launch pad (Scenes 1 to 3) -->
+        <div class="rocket" id="rocket">
+            <div class="shaker">
+                <div class="top-wrap">
+                    <img src="assets/rocket_top.png" alt="Rocket">
+                    <div class="flame flame-stage2"></div>
+                </div>
+                <img class="bottom" src="assets/rocket_bottom.png" alt="First stage booster">
+            </div>
+        </div>
+
+        <!-- Launch pad + smoke -->
+        <div class="ground">
+            <div class="smoke">
+                <span style="--dx:-120px; --s:90px;  --d:0s"></span>
+                <span style="--dx:-70px;  --s:110px; --d:.3s"></span>
+                <span style="--dx:-20px;  --s:100px; --d:.6s"></span>
+                <span style="--dx:30px;   --s:110px; --d:.15s"></span>
+                <span style="--dx:80px;   --s:100px; --d:.45s"></span>
+                <span style="--dx:130px;  --s:90px;  --d:.75s"></span>
+            </div>
+        </div>
+
+        <!-- Live flight telemetry (PSLV-C5 flight profile) -->
+        <aside class="telemetry" aria-label="Flight telemetry">
+            <div class="tel-head"><span>Flight Telemetry</span><span class="tel-src">PSLV-C5 data</span></div>
+            <div class="tel-met" id="tMet">T-00:10</div>
+            <div class="tel-grid">
+                <div><label>Altitude</label><b id="tAlt">0.0</b><small>km</small></div>
+                <div><label>Velocity</label><b id="tVel">452</b><small>m/s</small></div>
+                <div class="wide"><label>Stage</label><b id="tStage">Stage 1 (PS1)</b><small id="tKmh">1,627 km/h</small></div>
+            </div>
+            <ul class="tel-log" id="tLog"></ul>
+            <p class="tel-fact" id="tFact"></p>
+        </aside>
+
+        <button id="launchBtn" type="button">Launch Mission</button>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
