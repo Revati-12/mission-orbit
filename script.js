@@ -186,7 +186,14 @@ function frame(now) {
 
 // ---- Story helpers ----
 function setScene(n) {
-    steps.forEach((li, i) => li.classList.toggle('done', i < n));
+    steps.forEach((li, i) => {
+        li.classList.toggle('done', i < n);
+        if (i === n - 1) {
+            li.setAttribute('aria-current', 'step');
+        } else {
+            li.removeAttribute('aria-current');
+        }
+    });
 }
 
 function showBanner(text) {
