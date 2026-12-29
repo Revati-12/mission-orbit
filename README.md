@@ -20,6 +20,9 @@ Download the project and open `index.html` in a browser.
 ## Tech
 HTML, CSS, JavaScript (no libraries)
 
+## Accessibility
+The animation respects the operating system's reduced-motion preference.
+
 ## About the data
 The telemetry follows the planned flight profile of ISRO's PSLV-C5. Values between the published events are estimated by linear interpolation. Stage 2 to 4 are shown in sped-up time.
 
